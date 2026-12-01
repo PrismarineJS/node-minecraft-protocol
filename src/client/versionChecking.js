@@ -15,12 +15,12 @@ module.exports = function (client, options) {
     let text = parsed.text ? parsed.text : parsed
     let versionRequired
 
-    if (text.translate && (text.translate.startsWith('multiplayer.disconnect.outdated_') || text.translate.startsWith('multiplayer.disconnect.incompatible'))) {
-      versionRequired = text.with[0]
+    if (text && text.translate && (text.translate.startsWith('multiplayer.disconnect.outdated_') || text.translate.startsWith('multiplayer.disconnect.incompatible'))) {
+      versionRequired = Array.isArray(text.with) ? text.with[0] : null
     } else {
-      if (text.extra) text = text.extra[0].text
-      versionRequired = /(?:Outdated client! Please use|Outdated server! I'm still on) (.+)/.exec(text)
-      versionRequired = versionRequired ? versionRequired[1] : null
+      if (text && Array.isArray(text.extra) && text.extra.length > 0) text = text.extra[0]?.text
+      const match = typeof text === 'string' ? /(?:Outdated client! Please use|Outdated server! I'm still on) (.+)/.exec(text) : null
+      versionRequired = match ? match[1] : null
     }
 
     if (!versionRequired) { return }
