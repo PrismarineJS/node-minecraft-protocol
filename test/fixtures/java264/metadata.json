@@ -1,0 +1,143 @@
+{
+  "byte": [
+    "0700d6"
+  ],
+  "int": [
+    "07018001"
+  ],
+  "long": [
+    "0702808080808040"
+  ],
+  "float": [
+    "0703bfc00000"
+  ],
+  "string": [
+    "07040457697265"
+  ],
+  "component": [
+    "070508000474657874"
+  ],
+  "optional_component": [
+    "070600",
+    "07060108000474657874"
+  ],
+  "item_stack": [
+    "070701010000"
+  ],
+  "block_state": [
+    "070e01"
+  ],
+  "optional_block_state": [
+    "070f00",
+    "070f01"
+  ],
+  "boolean": [
+    "070801"
+  ],
+  "particle": [
+    "071028"
+  ],
+  "particles": [
+    "0711022828"
+  ],
+  "rotations": [
+    "0709414000004208000042600000"
+  ],
+  "block_pos": [
+    "070a0000004000003002"
+  ],
+  "optional_block_pos": [
+    "070b00",
+    "070b010000004000003002"
+  ],
+  "direction": [
+    "070c05"
+  ],
+  "optional_living_entity_reference": [
+    "070d00",
+    "070d011234567812345678abcd123456789012"
+  ],
+  "optional_global_pos": [
+    "072100",
+    "072101136d696e6563726166743a6f766572776f726c640000004000003002"
+  ],
+  "villager_data": [
+    "0712000103"
+  ],
+  "optional_unsigned_int": [
+    "071300",
+    "071301",
+    "07138001"
+  ],
+  "pose": [
+    "071403"
+  ],
+  "cat_variant": [
+    "071500"
+  ],
+  "cat_sound_variant": [
+    "071600"
+  ],
+  "chicken_variant": [
+    "071e00"
+  ],
+  "chicken_sound_variant": [
+    "071f00"
+  ],
+  "cow_variant": [
+    "071700"
+  ],
+  "cow_sound_variant": [
+    "071800"
+  ],
+  "wolf_variant": [
+    "071900"
+  ],
+  "wolf_sound_variant": [
+    "071a00"
+  ],
+  "frog_variant": [
+    "071b00"
+  ],
+  "pig_variant": [
+    "071c00"
+  ],
+  "pig_sound_variant": [
+    "071d00"
+  ],
+  "zombie_nautilus_variant": [
+    "072000"
+  ],
+  "painting_variant": [
+    "072201",
+    "072200800103126d696e6563726166743a7061696e74696e67010800047465787400"
+  ],
+  "armadillo_state": [
+    "072401"
+  ],
+  "sniffer_state": [
+    "072301"
+  ],
+  "weathering_copper_state": [
+    "072601"
+  ],
+  "copper_golem_state": [
+    "072501"
+  ],
+  "vector3": [
+    "07273f8000004000000040400000"
+  ],
+  "quaternion": [
+    "07283f800000400000004040000040800000"
+  ],
+  "resolvable_profile": [
+    "072900010477697265000000000000",
+    "0729011234567812345678abcd12345678901204776972650000000000"
+  ],
+  "humanoid_arm": [
+    "072a01"
+  ],
+  "dye_color": [
+    "072b01"
+  ]
+}

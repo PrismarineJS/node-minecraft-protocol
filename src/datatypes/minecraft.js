@@ -3,13 +3,21 @@
 const nbt = require('prismarine-nbt')
 const UUID = require('uuid-1345')
 const zlib = require('zlib')
-const [readVarInt, writeVarInt, sizeOfVarInt] = require('protodef').types.varint
+const { varint, varint64 } = require('protodef').types
+const [readVarInt, writeVarInt, sizeOfVarInt] = varint
 const [readLpVec3, writeLpVec3, sizeOfLpVec3] = require('./lpVec3')
 
+const entityDelta = require('./entityDelta')
+
 module.exports = {
+  entityDelta: entityDelta(false),
+  entityDeltaV2: entityDelta(true),
+  nullableVarInt: [readNullableVarInt, writeNullableVarInt, sizeOfNullableVarInt],
   varlong: [readVarLong, writeVarLong, sizeOfVarLong],
   UUID: [readUUID, writeUUID, 16],
   compressedNbt: [readCompressedNbt, writeCompressedNbt, sizeOfCompressedNbt],
+  registryEntryHolder: [readHolder, writeHolder, sizeOfHolder],
+  registryEntryHolderSet: [readHolderSet, writeHolderSet, sizeOfHolderSet],
   restBuffer: [readRestBuffer, writeRestBuffer, sizeOfRestBuffer],
   entityMetadataLoop: [readEntityMetadata, writeEntityMetadata, sizeOfEntityMetadata],
   topBitSetTerminatedArray: [readTopBitSetTerminatedArray, writeTopBitSetTerminatedArray, sizeOfTopBitSetTerminatedArray],
@@ -17,16 +25,79 @@ module.exports = {
 }
 const PartialReadError = require('protodef').utils.PartialReadError
 
+function readHolder (buffer, offset, { baseName, otherwise }, context) {
+  const id = readVarInt(buffer, offset)
+  if (id.value !== 0) return { value: { [baseName]: id.value - 1 }, size: id.size }
+  const entry = this.read(buffer, offset + id.size, otherwise.type, context)
+  return { value: { [otherwise.name]: entry.value }, size: id.size + entry.size }
+}
+
+function writeHolder (value, buffer, offset, { baseName, otherwise }, context) {
+  if (value[baseName] != null) return writeVarInt(value[baseName] + 1, buffer, offset)
+  return this.write(value[otherwise.name], buffer, writeVarInt(0, buffer, offset), otherwise.type, context)
+}
+
+function sizeOfHolder (value, { baseName, otherwise }, context) {
+  if (value[baseName] != null) return sizeOfVarInt(value[baseName] + 1)
+  return 1 + this.sizeOf(value[otherwise.name], otherwise.type, context)
+}
+
+function readHolderSet (buffer, offset, { base, otherwise }, context) {
+  const count = readVarInt(buffer, offset)
+  if (count.value === 0) {
+    const tag = this.read(buffer, offset + count.size, base.type, context)
+    return { value: { [base.name]: tag.value }, size: count.size + tag.size }
+  }
+  const entries = []
+  let size = count.size
+  for (let i = 1; i < count.value; i++) {
+    const entry = this.read(buffer, offset + size, otherwise.type, context)
+    entries.push(entry.value)
+    size += entry.size
+  }
+  return { value: { [otherwise.name]: entries }, size }
+}
+
+function writeHolderSet (value, buffer, offset, { base, otherwise }, context) {
+  if (value[base.name] != null) return this.write(value[base.name], buffer, writeVarInt(0, buffer, offset), base.type, context)
+  const entries = value[otherwise.name]
+  offset = writeVarInt(entries.length + 1, buffer, offset)
+  for (const entry of entries) offset = this.write(entry, buffer, offset, otherwise.type, context)
+  return offset
+}
+
+function sizeOfHolderSet (value, { base, otherwise }, context) {
+  if (value[base.name] != null) return 1 + this.sizeOf(value[base.name], base.type, context)
+  const entries = value[otherwise.name]
+  return sizeOfVarInt(entries.length + 1) + entries.reduce((n, entry) => n + this.sizeOf(entry, otherwise.type, context), 0)
+}
+
+function readNullableVarInt (buffer, offset) {
+  const { value, size } = readVarInt(buffer, offset)
+  return { value: value === 0 ? null : (value - 1) | 0, size }
+}
+
+function writeNullableVarInt (value, buffer, offset) {
+  return writeVarInt(value == null ? 0 : value + 1, buffer, offset)
+}
+
+function sizeOfNullableVarInt (value) {
+  return sizeOfVarInt(value == null ? 0 : value + 1)
+}
+
 function readVarLong (buffer, offset) {
-  return readVarInt(buffer, offset)
+  const { value, size } = varint64[0](buffer, offset)
+  const signed = BigInt.asIntN(64, value)
+  const number = Number(signed)
+  return { value: Number.isSafeInteger(number) ? number : signed, size }
 }
 
 function writeVarLong (value, buffer, offset) {
-  return writeVarInt(value, buffer, offset)
+  return varint64[1](BigInt.asUintN(64, BigInt(value)), buffer, offset)
 }
 
 function sizeOfVarLong (value) {
-  return sizeOfVarInt(value)
+  return varint64[2](BigInt.asUintN(64, BigInt(value)))
 }
 
 function readUUID (buffer, offset) {
@@ -152,12 +223,16 @@ function sizeOfEntityMetadata (value, { type }) {
 function readTopBitSetTerminatedArray (buffer, offset, { type }) {
   let cursor = offset
   const values = []
-  let item
   while (true) {
-    if (offset + 1 > buffer.length) { throw new PartialReadError() }
-    item = buffer.readUInt8(cursor)
-    buffer[cursor] = buffer[cursor] & 127 // removes top bit
-    const results = this.read(buffer, cursor, type, {})
+    if (cursor >= buffer.length) { throw new PartialReadError() }
+    const item = buffer[cursor]
+    buffer[cursor] = item & 127
+    let results
+    try {
+      results = this.read(buffer, cursor, type, {})
+    } finally {
+      buffer[cursor] = item
+    }
     values.push(results.value)
     cursor += results.size
     if ((item & 128) === 0) { // check if top bit is set, if not last value

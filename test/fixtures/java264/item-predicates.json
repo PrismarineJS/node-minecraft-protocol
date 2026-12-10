@@ -1,0 +1,311 @@
+[
+  [
+    "can_break",
+    [
+      {
+        "predicates": {
+          "minecraft:damage": {
+            "damage": {
+              "min": 2,
+              "max": 7
+            },
+            "durability": 4
+          }
+        }
+      }
+    ],
+    "0f01000000000101000a0a000664616d6167650300036d696e000000020300036d6178000000070003000a6475726162696c6974790000000400"
+  ],
+  [
+    "can_break",
+    [
+      {
+        "predicates": {
+          "minecraft:enchantments": [
+            {
+              "enchantments": "minecraft:sharpness",
+              "levels": 2
+            }
+          ]
+        }
+      }
+    ],
+    "0f0100000000010101090a0000000108000c656e6368616e746d656e747300136d696e6563726166743a73686172706e6573730300066c6576656c730000000200"
+  ],
+  [
+    "can_break",
+    [
+      {
+        "predicates": {
+          "minecraft:stored_enchantments": [
+            {
+              "enchantments": "minecraft:fortune",
+              "levels": 3
+            }
+          ]
+        }
+      }
+    ],
+    "0f0100000000010102090a0000000108000c656e6368616e746d656e747300116d696e6563726166743a666f7274756e650300066c6576656c730000000300"
+  ],
+  [
+    "can_break",
+    [
+      {
+        "predicates": {
+          "minecraft:potion_contents": {
+            "potions": "minecraft:healing"
+          }
+        }
+      }
+    ],
+    "0f01000000000101030a080007706f74696f6e7300116d696e6563726166743a6865616c696e6700"
+  ],
+  [
+    "can_break",
+    [
+      {
+        "predicates": {
+          "minecraft:custom_data": {
+            "marker": "probe"
+          }
+        }
+      }
+    ],
+    "0f01000000000101040800107b6d61726b65723a2270726f6265227d"
+  ],
+  [
+    "can_break",
+    [
+      {
+        "predicates": {
+          "minecraft:container": {
+            "items": {
+              "contains": [
+                {
+                  "items": "minecraft:iron_ingot"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "0f01000000000101050a0a00056974656d73090008636f6e7461696e730a000000010800056974656d7300146d696e6563726166743a69726f6e5f696e676f74000000"
+  ],
+  [
+    "can_break",
+    [
+      {
+        "predicates": {
+          "minecraft:bundle_contents": {
+            "items": {
+              "size": {
+                "max": 7
+              }
+            }
+          }
+        }
+      }
+    ],
+    "0f01000000000101060a0a00056974656d730a000473697a650300036d617800000007000000"
+  ],
+  [
+    "can_break",
+    [
+      {
+        "predicates": {
+          "minecraft:firework_explosion": {
+            "shape": "star",
+            "has_trail": true
+          }
+        }
+      }
+    ],
+    "0f01000000000101070a0100096861735f747261696c01080005736861706500047374617200"
+  ],
+  [
+    "can_break",
+    [
+      {
+        "predicates": {
+          "minecraft:fireworks": {
+            "flight_duration": 2,
+            "explosions": {
+              "contains": [
+                {
+                  "shape": "burst"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "0f01000000000101080a0a000a6578706c6f73696f6e73090008636f6e7461696e730a00000001080005736861706500056275727374000003000f666c696768745f6475726174696f6e0000000200"
+  ],
+  [
+    "can_break",
+    [
+      {
+        "predicates": {
+          "minecraft:writable_book_content": {
+            "pages": {
+              "contains": [
+                "probe"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "0f01000000000101090a0a00057061676573090008636f6e7461696e730800000001000570726f62650000"
+  ],
+  [
+    "can_break",
+    [
+      {
+        "predicates": {
+          "minecraft:written_book_content": {
+            "title": "Wire",
+            "author": "Bee",
+            "generation": 1
+          }
+        }
+      }
+    ],
+    "0f010000000001010a0a03000a67656e65726174696f6e00000001080006617574686f7200034265650800057469746c6500045769726500"
+  ],
+  [
+    "can_break",
+    [
+      {
+        "predicates": {
+          "minecraft:attribute_modifiers": {
+            "modifiers": {
+              "contains": [
+                {
+                  "attribute": "minecraft:attack_damage",
+                  "amount": 2
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "0f010000000001010b0a0a00096d6f64696669657273090008636f6e7461696e730a00000001060006616d6f756e74400000000000000008000961747472696275746500176d696e6563726166743a61747461636b5f64616d616765000000"
+  ],
+  [
+    "can_break",
+    [
+      {
+        "predicates": {
+          "minecraft:trim": {
+            "material": "minecraft:iron",
+            "pattern": "minecraft:sentry"
+          }
+        }
+      }
+    ],
+    "0f010000000001010c0a0800086d6174657269616c000e6d696e6563726166743a69726f6e0800077061747465726e00106d696e6563726166743a73656e74727900"
+  ],
+  [
+    "can_break",
+    [
+      {
+        "predicates": {
+          "minecraft:jukebox_playable": {
+            "song": "minecraft:cat"
+          }
+        }
+      }
+    ],
+    "0f010000000001010d0a080004736f6e67000d6d696e6563726166743a63617400"
+  ],
+  [
+    "can_break",
+    [
+      {
+        "predicates": {
+          "minecraft:villager/variant": "minecraft:desert"
+        }
+      }
+    ],
+    "0f010000000001010e0800106d696e6563726166743a646573657274"
+  ],
+  [
+    "can_break",
+    [
+      {
+        "predicates": {
+          "minecraft:custom_name": {}
+        }
+      }
+    ],
+    "0f01000000000100060a00"
+  ],
+  [
+    "can_place_on",
+    [
+      {
+        "nbt": {
+          "marker": "tile"
+        },
+        "state": {
+          "facing": "north",
+          "power": {
+            "min": "2",
+            "max": "7"
+          }
+        },
+        "components": {
+          "minecraft:max_damage": 37
+        },
+        "predicates": {
+          "minecraft:damage": {
+            "damage": {
+              "min": 2,
+              "max": 7
+            },
+            "durability": 4
+          },
+          "minecraft:custom_name": {}
+        }
+      }
+    ],
+    "0e0100010206666163696e6701056e6f72746805706f77657200010132010137010a0800066d61726b6572000474696c65000102250201000a0a000664616d6167650300036d696e000000020300036d6178000000070003000a6475726162696c697479000000040000060a00"
+  ],
+  [
+    "bees",
+    [
+      {
+        "entity_data": {
+          "id": "minecraft:bee",
+          "HasNectar": true
+        },
+        "ticks_in_hive": 130,
+        "min_ticks_in_hive": 300
+      }
+    ],
+    "50010b0a0100094861734e656374617201008201ac02"
+  ],
+  [
+    "written_book_content",
+    {
+      "title": {
+        "raw": "Title",
+        "filtered": "Edited"
+      },
+      "author": "Bee",
+      "pages": [
+        {
+          "raw": "raw",
+          "filtered": "filtered"
+        },
+        "next"
+      ]
+    },
+    "3a055469746c6501064564697465640342656500020800037261770108000866696c74657265640800046e6578740000"
+  ]
+]
