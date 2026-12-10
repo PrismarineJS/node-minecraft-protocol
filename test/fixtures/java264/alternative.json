@@ -1,0 +1,546 @@
+[
+  [
+    "cooking_fuel",
+    {
+      "burn_time": 257,
+      "speed_multiplier": 1.25
+    },
+    "560100000101013fa00000"
+  ],
+  [
+    "compostable",
+    {
+      "layers": 129
+    },
+    "550100000081"
+  ],
+  [
+    "brewing_fuel",
+    {
+      "uses": 257,
+      "speed_multiplier": 0.5
+    },
+    "570100000101013f000000"
+  ],
+  [
+    "tooltip_display",
+    {
+      "split_lines": false,
+      "hide_tooltip": true,
+      "hidden_components": [
+        "minecraft:food"
+      ]
+    },
+    "1200010117"
+  ],
+  [
+    "provides_trim_material",
+    {
+      "palette_id": "minecraft:test",
+      "description": "test"
+    },
+    "41000e6d696e6563726166743a7465737408000474657374"
+  ],
+  [
+    "instrument",
+    {
+      "sound_event": {
+        "sound_id": "minecraft:music.test",
+        "range": 1.5
+      },
+      "description": "test",
+      "use_duration": 2,
+      "range": 3,
+      "durability_damage": 129
+    },
+    "400000146d696e6563726166743a6d757369632e74657374013fc000004000000040400000810108000474657374"
+  ],
+  [
+    "pot_decorations",
+    {},
+    "4d00000000"
+  ],
+  [
+    "pot_decorations",
+    {
+      "back": {
+        "id": "minecraft:brick",
+        "count": 2,
+        "components": {
+          "minecraft:custom_name": "test"
+        }
+      }
+    },
+    "4d018e090201000608000474657374000000"
+  ],
+  [
+    "sulfur_cube_content",
+    {
+      "id": "minecraft:brick",
+      "count": 2,
+      "components": {
+        "minecraft:custom_name": "test"
+      }
+    },
+    "518e090201000608000474657374"
+  ],
+  [
+    "sign_text_front",
+    {
+      "messages": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "filtered_messages": [
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "has_glowing_text": true,
+      "color": "red"
+    },
+    "770800016108000162080001630800016401080001650800016608000167080001680e01"
+  ],
+  [
+    "mob_visibility",
+    {
+      "targeting_entity_types": "#minecraft:undead",
+      "visibility": 0.75
+    },
+    "5800106d696e6563726166743a756e646561643f400000"
+  ],
+  [
+    "blocks_attacks",
+    {
+      "bypassed_by": [
+        "minecraft:fall"
+      ],
+      "damage_reductions": [
+        {
+          "type": "minecraft:fall",
+          "factor": 0.5,
+          "base": 0
+        }
+      ]
+    },
+    "25000000003f8000000142b4000001020a000000003f0000003f800000000000003f80000001020a0000"
+  ],
+  [
+    "dispense_behavior",
+    "minecraft:default",
+    "2d0800116d696e6563726166743a64656661756c74"
+  ],
+  [
+    "equippable",
+    {
+      "slot": "head"
+    },
+    "200400000000010101000000"
+  ],
+  [
+    "consumable",
+    {},
+    "183fcccccd01000100"
+  ],
+  [
+    "damage_resistant",
+    {
+      "types": [
+        "minecraft:fall"
+      ]
+    },
+    "1b020a"
+  ],
+  [
+    "provides_banner_patterns",
+    [
+      "minecraft:base"
+    ],
+    "440200"
+  ],
+  [
+    "potion_contents",
+    {
+      "potion": "minecraft:healing",
+      "custom_color": 74838,
+      "custom_effects": [
+        {
+          "id": "minecraft:speed",
+          "amplifier": 1,
+          "duration": 30
+        }
+      ],
+      "custom_name": "t"
+    },
+    "36011801000124560100011e00010100010174"
+  ],
+  [
+    "firework_explosion",
+    {
+      "shape": "burst",
+      "colors": [
+        5
+      ],
+      "fade_colors": [
+        7
+      ],
+      "has_trail": true,
+      "has_twinkle": true
+    },
+    "4704010000000501000000070101"
+  ],
+  [
+    "custom_model_data",
+    {
+      "colors": [
+        42
+      ],
+      "strings": [
+        "test"
+      ],
+      "flags": [
+        true
+      ],
+      "floats": [
+        0.5
+      ]
+    },
+    "11013f0000000101010474657374010000002a"
+  ],
+  [
+    "profile",
+    {
+      "name": "wire"
+    },
+    "4900010477697265000000000000"
+  ],
+  [
+    "entity_data",
+    {
+      "id": "minecraft:pig",
+      "foo": "bar"
+    },
+    "3d670a080003666f6f000362617200"
+  ],
+  [
+    "block_entity_data",
+    {
+      "id": "minecraft:chest",
+      "foo": "bar"
+    },
+    "3f010a080003666f6f000362617200"
+  ],
+  [
+    "bucket_entity_data",
+    {
+      "foo": "bar"
+    },
+    "3e0a080003666f6f000362617200"
+  ],
+  [
+    "dye",
+    "orange",
+    "2f01"
+  ],
+  [
+    "dyed_color",
+    300,
+    "300000012c"
+  ],
+  [
+    "block_state",
+    {
+      "facing": "north"
+    },
+    "4f0106666163696e67056e6f727468"
+  ],
+  [
+    "map_id",
+    300,
+    "31ac02"
+  ],
+  [
+    "unbreakable",
+    {},
+    "04"
+  ],
+  [
+    "glider",
+    {},
+    "22"
+  ],
+  [
+    "waxed",
+    {},
+    "79"
+  ],
+  [
+    "enchantment_glint_override",
+    true,
+    "1501"
+  ],
+  [
+    "use_remainder",
+    {
+      "id": "minecraft:stick"
+    },
+    "19bb08010000"
+  ],
+  [
+    "custom_name",
+    "custom",
+    "06080006637573746f6d"
+  ],
+  [
+    "custom_data",
+    {
+      "probe": 7
+    },
+    "000a01000570726f62650700"
+  ],
+  [
+    "intangible_projectile",
+    {},
+    "160a00"
+  ],
+  [
+    "container_loot",
+    {
+      "loot_table": "minecraft:chests/simple_dungeon",
+      "seed": 123
+    },
+    "530a04000473656564000000000000007b08000a6c6f6f745f7461626c65001f6d696e6563726166743a6368657374732f73696d706c655f64756e67656f6e00"
+  ],
+  [
+    "trim",
+    {
+      "material": "minecraft:iron",
+      "pattern": "minecraft:sentry"
+    },
+    "3b0609"
+  ],
+  [
+    "note_block_sound",
+    "minecraft:music.test",
+    "4a146d696e6563726166743a6d757369632e74657374"
+  ],
+  [
+    "tooltip_style",
+    "minecraft:test",
+    "230e6d696e6563726166743a74657374"
+  ],
+  [
+    "can_place_on",
+    [
+      {
+        "blocks": "minecraft:stone"
+      }
+    ],
+    "0e0101020100000000"
+  ],
+  [
+    "can_break",
+    [
+      {
+        "blocks": "minecraft:stone"
+      }
+    ],
+    "0f0101020100000000"
+  ],
+  [
+    "written_book_content",
+    {
+      "title": "Title",
+      "author": "Author",
+      "pages": [
+        "page"
+      ]
+    },
+    "3a055469746c650006417574686f720001080004706167650000"
+  ],
+  [
+    "lodestone_tracker",
+    {
+      "target": {
+        "dimension": "minecraft:overworld",
+        "pos": [
+          1,
+          2,
+          3
+        ]
+      },
+      "tracked": false
+    },
+    "4601136d696e6563726166743a6f766572776f726c64000000400000300200"
+  ],
+  [
+    "lock",
+    {
+      "items": "minecraft:stick"
+    },
+    "520a0800056974656d73000f6d696e6563726166743a737469636b00"
+  ],
+  [
+    "base_color",
+    "red",
+    "4c0e"
+  ],
+  [
+    "parrot/variant",
+    "red_blue",
+    "5f00"
+  ],
+  [
+    "axolotl/variant",
+    "gold",
+    "7002"
+  ],
+  [
+    "fox/variant",
+    "snow",
+    "5d01"
+  ],
+  [
+    "horse/variant",
+    "creamy",
+    "6d01"
+  ],
+  [
+    "llama/variant",
+    "gray",
+    "6f03"
+  ],
+  [
+    "rabbit/variant",
+    "gold",
+    "6404"
+  ],
+  [
+    "salmon/size",
+    "large",
+    "5e02"
+  ],
+  [
+    "mooshroom/variant",
+    "brown",
+    "6301"
+  ],
+  [
+    "tropical_fish/pattern",
+    "snooper",
+    "608004"
+  ],
+  [
+    "villager/variant",
+    "minecraft:plains",
+    "5902"
+  ],
+  [
+    "cat/collar",
+    "red",
+    "730e"
+  ],
+  [
+    "shulker/color",
+    "red",
+    "750e"
+  ],
+  [
+    "wolf/collar",
+    "red",
+    "5c0e"
+  ],
+  [
+    "sheep/color",
+    "red",
+    "740e"
+  ],
+  [
+    "tropical_fish/base_color",
+    "red",
+    "610e"
+  ],
+  [
+    "tropical_fish/pattern_color",
+    "red",
+    "620e"
+  ],
+  [
+    "cat/variant",
+    "minecraft:all_black",
+    "7100"
+  ],
+  [
+    "cat/sound_variant",
+    "minecraft:classic",
+    "7200"
+  ],
+  [
+    "frog/variant",
+    "minecraft:cold",
+    "6c00"
+  ],
+  [
+    "wolf/variant",
+    "minecraft:ashen",
+    "5a00"
+  ],
+  [
+    "wolf/sound_variant",
+    "minecraft:angry",
+    "5b00"
+  ],
+  [
+    "zombie_nautilus/variant",
+    "minecraft:temperate",
+    "6b00"
+  ],
+  [
+    "pig/sound_variant",
+    "minecraft:big",
+    "6600"
+  ],
+  [
+    "cow/variant",
+    "minecraft:cold",
+    "6700"
+  ],
+  [
+    "chicken/sound_variant",
+    "minecraft:classic",
+    "6a00"
+  ],
+  [
+    "cow/sound_variant",
+    "minecraft:classic",
+    "6800"
+  ],
+  [
+    "pig/variant",
+    "minecraft:cold",
+    "6500"
+  ],
+  [
+    "creative_slot_lock",
+    "INSTANCE",
+    "14"
+  ],
+  [
+    "map_post_processing",
+    "SCALE",
+    "3301"
+  ],
+  [
+    "additional_trade_cost",
+    "257",
+    "2a8102"
+  ],
+  [
+    "painting/variant",
+    "Reference{ResourceKey[minecraft:painting_variant / minecraft:unpacked]=PaintingVariant[width=4, height=4, assetId=minecraft:unpacked, title=Optional[translation{key='painting.minecraft.unpacked.title', args=[]}[style={color=yellow}]], author=Optional[translation{key='painting.minecraft.unpacked.author', args=[]}[style={color=gray}]]]}",
+    "6e2d"
+  ]
+]

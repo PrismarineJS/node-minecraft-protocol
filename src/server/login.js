@@ -1,3 +1,5 @@
+const { keyPair, sessionKeys } = require('../transforms/sessionKeys')
+const fetch = require('node-fetch')
 const uuid = require('../datatypes/uuid')
 const crypto = require('crypto')
 const pluginChannels = require('../client/pluginChannels')
@@ -85,7 +87,34 @@ module.exports = function (client, server, options) {
       }
     }
 
-    if (needToVerify) {
+    if (needToVerify && client.protocolVersion >= 778) {
+      const pair = keyPair()
+      const salt = crypto.randomBytes(8).readBigInt64BE()
+      const serverName = 'server'
+      client.once('encryption_begin', response => {
+        verifySession(response).catch(err => client.end(err.message))
+      })
+      client.write('encryption_begin', { salt, serverId: serverName, publicKey: pair.publicKey, shouldAuthenticate: true })
+
+      async function verifySession (response) {
+        const keys = sessionKeys(pair, pair.publicKey, response.publicKey, serverName, client.username,
+          salt, client.protocolVersion, true, true)
+        if (!crypto.timingSafeEqual(keys.signature, response.signature)) throw new Error('Invalid key exchange signature')
+        const query = new URLSearchParams({ username: client.username, serverId: keys.serverId })
+        const result = await fetch((options.sessionServer || 'https://sessionserver.mojang.com') + '/session/minecraft/hasJoined?' + query, { agent: options.agent })
+        if (!result.ok) throw new Error('Failed to verify username!')
+        const profile = await result.json()
+        if (!/^[0-9a-f]{32}$/i.test(profile.id)) throw new Error('Invalid session profile')
+        client.profile = profile
+        client.uuid = profile.id.replace(/(\w{8})(\w{4})(\w{4})(\w{4})(\w{12})/, '$1-$2-$3-$4-$5')
+        client.username = profile.name
+        client.once('options_applied', () => {
+          client.setEncryptionStreams(keys.cipher, keys.decipher)
+          loginClient()
+        })
+        client.write('apply_options', { options: 1 })
+      }
+    } else if (needToVerify) {
       serverId = crypto.randomBytes(4).toString('hex')
       client.verifyToken = crypto.randomBytes(4)
       const publicKeyStrArr = server.serverKey.exportKey('pkcs8-public-pem').split('\n')
@@ -178,13 +207,14 @@ module.exports = function (client, server, options) {
     options.beforeLogin?.(client)
     if (client.protocolVersion >= 27) { // 14w28a (27) added whole-protocol compression (http://wiki.vg/Protocol_History#14w28a), earlier versions per-packet compressed TODO: refactor into minecraft-data
       client.write('compress', { threshold: 256 }) // Default threshold is 256
-      client.compressionThreshold = 256
+      if (client.protocolVersion < 778) client.compressionThreshold = 256
     }
     // TODO: find out what properties are on 'success' packet
     client.write('success', {
       uuid: client.uuid,
       username: client.username,
       properties: [],
+      options: 2, // 26.4: activate the negotiated compression after login_acknowledged
       sessionId: crypto.randomUUID() // added to packet_success in 26.2 (protocol 776); ignored by protodef on older versions' schemas
     })
     if (client.supportFeature('hasConfigurationState')) {
@@ -223,6 +253,7 @@ module.exports = function (client, server, options) {
   }
 
   function onClientLoginAck () {
+    if (client.protocolVersion >= 778) client.compressionThreshold = 256
     client.state = states.CONFIGURATION
     if (client.supportFeature('segmentedRegistryCodecData')) {
       for (const key in options.registryCodec) {

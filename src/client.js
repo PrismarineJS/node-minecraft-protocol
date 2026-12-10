@@ -210,12 +210,16 @@ class Client extends EventEmitter {
   }
 
   setEncryption (sharedSecret) {
-    if (this.cipher != null) { this.emit('error', new Error('Set encryption twice!')) }
-    this.cipher = createCipher(sharedSecret)
+    this.setEncryptionStreams(createCipher(sharedSecret), createDecipher(sharedSecret))
+  }
+
+  setEncryptionStreams (cipher, decipher) {
+    if (this.cipher != null) throw new Error('Set encryption twice!')
+    this.cipher = cipher
     this.cipher.on('error', (err) => this.emit('error', err))
     this.framer.unpipe(this.socket)
     this.framer.pipe(this.cipher).pipe(this.socket)
-    this.decipher = createDecipher(sharedSecret)
+    this.decipher = decipher
     this.decipher.on('error', (err) => this.emit('error', err))
     this.socket.unpipe(this.splitter)
     this.socket.pipe(this.decipher).pipe(this.splitter)
