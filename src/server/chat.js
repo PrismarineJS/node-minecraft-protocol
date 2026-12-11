@@ -19,7 +19,7 @@ function validateLastMessages (pending, lastSeen, lastRejected) {
   for (const { messageSender, messageSignature } of lastSeen) {
     if (pending.previouslyAcknowledged(messageSender, messageSignature)) continue
 
-    const ts = pending.get(messageSender)(messageSignature)
+    const ts = pending.get(messageSender, messageSignature)
     if (!ts) {
       throw new VerificationError(`Client saw a message that we never sent from '${messageSender}'`)
     } else if (lastTimestamp && (ts < lastTimestamp)) {
@@ -263,7 +263,9 @@ class Pending extends Array {
   // we need to store it in memory to allow those entries to be approved again without
   // erroring about a message we never sent in the next serverbound message packet we get.
   setPreviouslyAcknowledged (lastSeen, lastRejected = {}) {
-    this.lastSeen = lastSeen.map(e => Object.values(e)).push(Object.values(lastRejected))
+    this.lastSeen = lastSeen.map(e => Object.values(e))
+    const rejected = Object.values(lastRejected)
+    if (rejected.length > 0) this.lastSeen.push(rejected)
   }
 
   previouslyAcknowledged (sender, signature) {
