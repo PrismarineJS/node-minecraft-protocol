@@ -4,7 +4,8 @@ function computeChatChecksum (lastSeenMessages) {
 
   let checksum = 1
   for (const message of lastSeenMessages) {
-    if (message.signature) {
+    // A hidden message leaves a null slot; it contributes nothing.
+    if (message?.signature) {
       let sigHash = 1
       for (let i = 0; i < message.signature.length; i++) {
         sigHash = (31 * sigHash + message.signature[i]) & 0xffffffff
