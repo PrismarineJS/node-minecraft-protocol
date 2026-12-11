@@ -188,7 +188,17 @@ module.exports = function (client, options) {
   client.on('hide_message', (packet) => {
     if (mcData.supportFeature('useChatSessions')) {
       const signature = packet.signature || client._signatureCache[packet.id]
-      if (signature) client._lastSeenMessages = client._lastSeenMessages.map(ack => (ack.signature === signature && ack.pending) ? null : ack)
+      if (signature) {
+        // Replacing the array re-initialised the ring: map() rebuilds the
+        // subclass, which resets offset and pending to 0 even though the
+        // entries survive. Clear the slot in place instead, and compare the
+        // signature bytes rather than a Buffer reference that never matches.
+        const ledger = client._lastSeenMessages
+        for (let i = 0; i < ledger.length; i++) {
+          const ack = ledger[i]
+          if (ack?.pending && ack.signature?.equals(signature)) ledger[i] = null
+        }
+      }
     }
   })
 
@@ -425,8 +435,15 @@ module.exports = function (client, options) {
           checksum, // 1.21.5+
           acknowledged
         }
-        client.write((mcData.supportFeature('seperateSignedChatCommandPacket') && canSign) ? 'chat_command_signed' : 'chat_command', chatPacket)
-        client._lastSeenMessages.pending = 0
+        const signed = mcData.supportFeature('seperateSignedChatCommandPacket') && canSign
+        client.write(signed ? 'chat_command_signed' : 'chat_command', chatPacket)
+        // From 1.20.5 the plain chat_command carries no acknowledgement fields, so
+        // the server consumes nothing and the offset has to survive. Clearing it
+        // here made the next chat_message report 0 while the server still held
+        // the unacknowledged entries, which desyncs and fails validation.
+        if (signed || !mcData.supportFeature('seperateSignedChatCommandPacket')) {
+          client._lastSeenMessages.pending = 0
+        }
       } else {
         client.write('chat_command', {
           command,
