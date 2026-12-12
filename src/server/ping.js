@@ -52,7 +52,7 @@ module.exports = function (client, server, { beforePing = null, version, fallbac
       if (beforePing.length > 2) {
         beforePing(response, client, answerToPing)
       } else {
-        answerToPing(null, beforePing(response, client) || response)
+        answerToPing(null, beforePing(response, client) ?? response)
       }
     } else {
       answerToPing(null, response)
