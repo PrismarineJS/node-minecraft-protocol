@@ -44,6 +44,11 @@ function reasonText (reason) {
   return JSON.stringify(reason)
 }
 
+function reasonComponentText (reason) {
+  if (typeof reason === 'string') return JSON.parse(reason).text ?? ''
+  return reason.value?.text?.value ?? ''
+}
+
 describe('disconnecting during the login/configuration phase', function () {
   this.timeout(5000)
 
@@ -96,18 +101,37 @@ describe('disconnecting during the login/configuration phase', function () {
     await closeServer(server)
   })
 
-  it('disconnects from the login event without a reason', async function () {
-    const { server, port } = await startServer('1.20.4')
-    server.on('login', (client) => client.end())
-    const client = connectClient('1.20.4', port)
-    const end = once(client, 'end')
-    const [packet, metadata] = await once(client, 'disconnect')
+  for (const version of ['1.20.4', '1.20.6', '1.21.1']) {
+    it(`disconnects from the login event without a reason (${version})`, async function () {
+      const { server, port } = await startServer(version)
+      server.on('login', (client) => client.end())
+      const client = connectClient(version, port)
+      const end = once(client, 'end')
+      const [packet, metadata] = await once(client, 'disconnect')
 
-    assert.strictEqual(metadata.state, 'configuration')
-    assert.ok(packet.reason)
-    await end
-    await closeServer(server)
-  })
+      assert.strictEqual(metadata.state, 'configuration')
+      assert.strictEqual(reasonComponentText(packet.reason), '')
+      await end
+      await closeServer(server)
+    })
+
+    it(`disconnects from a finish_configuration listener with a play kick (${version})`, async function () {
+      const { server, port } = await startServer(version)
+      server.on('login', (client) => {
+        // Runs before the internal finish_configuration listener (registered
+        // later), while the server is still in the configuration state.
+        client.once('finish_configuration', () => client.end('Test'))
+      })
+      const client = connectClient(version, port)
+      const end = once(client, 'end')
+      const [packet, metadata] = await once(client, 'kick_disconnect')
+
+      assert.strictEqual(metadata.state, 'play')
+      assert.ok(reasonText(packet.reason).includes('Test'))
+      await end
+      await closeServer(server)
+    })
+  }
 
   it('parses the PKCS#1 profile public key sent by 1.19.0 clients', async function () {
     const { server, port } = await startServer('1.19', { enforceSecureProfile: true })

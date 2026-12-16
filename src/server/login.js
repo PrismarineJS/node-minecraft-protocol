@@ -67,7 +67,8 @@ module.exports = function (client, server, options) {
 
       try {
         // 1.19.0 clients send the public key as PKCS#1 ("RSA PUBLIC KEY") DER,
-        // 1.19.1+ (profileKeySignatureV2) send it as SubjectPublicKeyInfo DER.
+        // later versions (profileKeySignatureV2, from 1.19.2 in minecraft-data)
+        // send it as SubjectPublicKeyInfo DER.
         const keyType = mcData.supportFeature('profileKeySignatureV2') ? 'spki' : 'pkcs1'
         const publicKey = crypto.createPublicKey({ key: packet.signature.publicKey, format: 'der', type: keyType })
         const signable = mcData.supportFeature('profileKeySignatureV2')
@@ -243,11 +244,15 @@ module.exports = function (client, server, options) {
       client.write('registry_data', { codec: options.registryCodec || {} })
     }
     client.once('finish_configuration', () => {
-      client.state = states.PLAY
       client._clientState = states.PLAY
+      // A user listener registered before this one may have ended the connection.
+      if (client.serializer.writable) client.state = states.PLAY
       server.emit('playerJoin', client)
     })
     client.write('finish_configuration', {})
+    // The client switches to play as soon as it processes this packet, before
+    // the server receives the client's finish_configuration acknowledgement.
+    client._clientState = states.PLAY
   }
 }
 

@@ -31,8 +31,8 @@ module.exports = function (client, options) {
           ? {
               timestamp: BigInt(client.profileKeys.expiresOn.getTime()), // should probably be called "expireTime"
               // Remove padding on the public key: not needed in vanilla server but matches how vanilla client looks
-              // 1.19.0 uses PKCS#1 ("RSA PUBLIC KEY") DER for the profile key,
-              // later versions (profileKeySignatureV2) use SubjectPublicKeyInfo.
+              // 1.19.0 uses PKCS#1 ("RSA PUBLIC KEY") DER for the profile key;
+              // profileKeySignatureV2 versions (1.19.2+) use SubjectPublicKeyInfo.
               publicKey: client.profileKeys.public.export({
                 type: mcData.supportFeature('profileKeySignatureV2') ? 'spki' : 'pkcs1',
                 format: 'der'
