@@ -28,11 +28,23 @@ class Server extends EventEmitter {
       const client = new Client(true, this.version, this.customPackets, this.hideErrors)
       client._end = client.end
       client.end = function end (endReason, fullReason) {
+        // On 1.20.2+ the client enters the configuration state as soon as it
+        // receives the login success packet, while the server stays in the
+        // login state until login_acknowledged is received. Send the
+        // disconnect packet using the state the client is actually in.
+        if (client.state === states.LOGIN && client._clientState === states.CONFIGURATION) {
+          client.state = states.CONFIGURATION
+        }
         if (client.state === states.PLAY) {
           fullReason ||= client._supportFeature('chatPacketsUseNbtComponents')
-            ? nbt.comp({ text: nbt.string(endReason) })
+            ? nbt.comp({ text: nbt.string(endReason ?? '') })
             : JSON.stringify({ text: endReason })
           client.write('kick_disconnect', { reason: fullReason })
+        } else if (client.state === states.CONFIGURATION) {
+          fullReason ||= client._supportFeature('chatPacketsUseNbtComponents')
+            ? nbt.comp({ text: nbt.string(endReason ?? '') })
+            : JSON.stringify({ text: endReason })
+          client.write('disconnect', { reason: fullReason })
         } else if (client.state === states.LOGIN) {
           fullReason ||= JSON.stringify({ text: endReason })
           client.write('disconnect', { reason: fullReason })

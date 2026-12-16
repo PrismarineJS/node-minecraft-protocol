@@ -66,7 +66,10 @@ module.exports = function (client, server, options) {
       }
 
       try {
-        const publicKey = crypto.createPublicKey({ key: packet.signature.publicKey, format: 'der', type: 'spki' })
+        // 1.19.0 clients send the public key as PKCS#1 ("RSA PUBLIC KEY") DER,
+        // 1.19.1+ (profileKeySignatureV2) send it as SubjectPublicKeyInfo DER.
+        const keyType = mcData.supportFeature('profileKeySignatureV2') ? 'spki' : 'pkcs1'
+        const publicKey = crypto.createPublicKey({ key: packet.signature.publicKey, format: 'der', type: keyType })
         const signable = mcData.supportFeature('profileKeySignatureV2')
           ? concat('UUID', packet.playerUUID, 'i64', packet.signature.timestamp, 'buffer', publicKey.export({ type: 'spki', format: 'der' }))
           : Buffer.from(packet.signature.timestamp + mcPubKeyToPem(packet.signature.publicKey), 'utf8') // (expires at + publicKey)
@@ -188,9 +191,15 @@ module.exports = function (client, server, options) {
       sessionId: crypto.randomUUID() // added to packet_success in 26.2 (protocol 776); ignored by protodef on older versions' schemas
     })
     if (client.supportFeature('hasConfigurationState')) {
+      // The client switches to the configuration state as soon as it receives
+      // the login success packet, but the server only switches after receiving
+      // login_acknowledged (see onClientLoginAck). Remember the state the
+      // client is in so a disconnect sent in between is encoded for that state.
+      client._clientState = states.CONFIGURATION
       client.once('login_acknowledged', onClientLoginAck)
     } else {
       client.state = states.PLAY
+      client._clientState = states.PLAY
     }
     client.settings = {}
 
@@ -224,6 +233,7 @@ module.exports = function (client, server, options) {
 
   function onClientLoginAck () {
     client.state = states.CONFIGURATION
+    client._clientState = states.CONFIGURATION
     if (client.supportFeature('segmentedRegistryCodecData')) {
       for (const key in options.registryCodec) {
         const entry = options.registryCodec[key]
@@ -234,6 +244,7 @@ module.exports = function (client, server, options) {
     }
     client.once('finish_configuration', () => {
       client.state = states.PLAY
+      client._clientState = states.PLAY
       server.emit('playerJoin', client)
     })
     client.write('finish_configuration', {})
