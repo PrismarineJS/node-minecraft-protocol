@@ -28,14 +28,39 @@ class Server extends EventEmitter {
       const client = new Client(true, this.version, this.customPackets, this.hideErrors)
       client._end = client.end
       client.end = function end (endReason, fullReason) {
+        // On 1.20.2+ the client enters the configuration state as soon as it
+        // receives the login success packet, and play as soon as it receives
+        // finish_configuration. The server only switches state when it
+        // receives the matching acknowledgement, so encode the disconnect
+        // packet for the state the client is actually in.
+        const clientState = client._clientState ?? client.state
+        const nbtReason = () => client._supportFeature('chatPacketsUseNbtComponents')
+          ? nbt.comp({ text: nbt.string(endReason ?? '') })
+          : JSON.stringify({ text: endReason })
         if (client.state === states.PLAY) {
-          fullReason ||= client._supportFeature('chatPacketsUseNbtComponents')
-            ? nbt.comp({ text: nbt.string(endReason) })
-            : JSON.stringify({ text: endReason })
+          fullReason ||= nbtReason()
           client.write('kick_disconnect', { reason: fullReason })
+        } else if (client.state === states.CONFIGURATION) {
+          fullReason ||= nbtReason()
+          if (clientState === states.PLAY) {
+            // The client already switched to play after finish_configuration.
+            // Keep the server state so the in-flight finish_configuration
+            // acknowledgement is still processed, but encode the packet for play.
+            client.writeRaw(self.serializer.createPacketBuffer({ name: 'kick_disconnect', params: { reason: fullReason } }))
+          } else {
+            client.write('disconnect', { reason: fullReason })
+          }
         } else if (client.state === states.LOGIN) {
-          fullReason ||= JSON.stringify({ text: endReason })
-          client.write('disconnect', { reason: fullReason })
+          if (clientState === states.CONFIGURATION) {
+            // The client already switched to configuration after the login
+            // success packet was sent.
+            client.state = states.CONFIGURATION
+            fullReason ||= nbtReason()
+            client.write('disconnect', { reason: fullReason })
+          } else {
+            fullReason ||= JSON.stringify({ text: endReason })
+            client.write('disconnect', { reason: fullReason })
+          }
         }
         client._end(endReason)
       }
